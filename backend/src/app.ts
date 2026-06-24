@@ -1,6 +1,8 @@
 import cors from "cors";
 import express from "express";
 import { env } from "./config/env";
+import { errorHandler } from "./middlewares/errorMiddleware";
+import authRoutes from "./routes/authRoutes";
 import healthRoutes from "./routes/healthRoutes";
 
 const app = express();
@@ -22,5 +24,8 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use(errorHandler);
 
 export default app;
